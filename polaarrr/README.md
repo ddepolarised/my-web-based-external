@@ -1,3 +1,7 @@
+## the already built exe for version `2c6fd5e09aaf4cfa` is in polaaarrr\x64\Release\GetPolarV1.exe
+
+
+
 ## Compatibility
 
 - Windows 10 or Windows 11, x64
