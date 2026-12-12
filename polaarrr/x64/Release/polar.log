@@ -1,0 +1,22 @@
+﻿  initialize.cpp
+  datamodel.cpp
+  instance.cpp
+  visual_engine.cpp
+  entry_point.cpp
+  interface.cpp
+  overlay.cpp
+  memory.cpp
+  raycast_silent.cpp
+  tracking.cpp
+  visualizer.cpp
+  visuals.cpp
+  cache.cpp
+  console.cpp
+  globals.cpp
+  web.cpp
+  Generating code
+  210 of 3801 functions ( 5.5%) were compiled, the rest were copied from previous compilation.
+    40 functions were new in current compilation
+    124 functions had inline decision re-evaluated but remain unchanged
+  Finished generating code
+  polar.vcxproj -> C:\Users\xaxax\Desktop\base\x64\Release\polar.exe

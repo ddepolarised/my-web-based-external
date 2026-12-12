@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="polar/polar.vcxproj" Id="adb3d753-68a2-43bf-928a-c43330180d67" />
+</Solution>

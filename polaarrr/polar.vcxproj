@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{adb3d753-68a2-43bf-928a-c43330180d67}</ProjectGuid>
+    <RootNamespace>polar</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <!-- the vendored libraries are built against the static release CRT, the
+         debug configuration has to use the same one -->
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LibraryPath>$(ProjectDir)source\vendors;$(LibraryPath)</LibraryPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LibraryPath>$(ProjectDir)source\vendors;$(LibraryPath)</LibraryPath>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+    <Manifest>
+      <EnableSegmentHeap>true</EnableSegmentHeap>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+    <Manifest>
+      <EnableSegmentHeap>true</EnableSegmentHeap>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <!-- "_DEBUG" is intentionally not defined here: it switches the msvc
+           stl to its checked iterators, which call into the debug crt. The
+           vendored freetype / libpng / brotli / zlib libraries are linked
+           against the static release crt (LIBCMT) and the two crt flavours
+           cannot be mixed in one binary. -->
+      <PreprocessorDefinitions>_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir)source\vendors;$(ProjectDir)source;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <!-- the vendored freetype / libpng / brotli / zlib libraries are built
+           against the static CRT, use the same one to avoid mixing them -->
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <!-- the vendored libraries are built against the static release CRT,
+           the linker has to use the same one -->
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <AdditionalDependencies>d3d11.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <Manifest>
+      <EnableSegmentHeap>true</EnableSegmentHeap>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir)source\vendors;$(ProjectDir)source;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <!-- the vendored freetype / libpng / brotli / zlib libraries are built
+           against the static CRT, use the same one to avoid mixing them -->
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <UACExecutionLevel Condition="'$(UACExecutionLevel)'==''">RequireAdministrator</UACExecutionLevel>
+      <AdditionalDependencies>d3d11.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <Manifest>
+      <EnableSegmentHeap>true</EnableSegmentHeap>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="source\engine\initialize\initialize.cpp" />
+    <ClCompile Include="source\engine\resources\datamodel.cpp" />
+    <ClCompile Include="source\engine\resources\instance.cpp" />
+    <ClCompile Include="source\engine\resources\visual_engine.cpp" />
+    <ClCompile Include="source\entry_point.cpp" />
+    <ClCompile Include="source\graphics\interface\interface.cpp" />
+    <ClCompile Include="source\graphics\overlay\overlay.cpp" />
+    <ClCompile Include="source\graphics\resources\tahoma_bold.c" />
+    <ClCompile Include="source\graphics\resources\tahoma_normal.c" />
+    <ClCompile Include="source\memory\memory.cpp" />
+    <ClCompile Include="source\modules\visuals\visualizer\visualizer.cpp" />
+    <ClCompile Include="source\modules\visuals\visuals.cpp" />
+    <ClCompile Include="source\modules\tracking\tracking.cpp" />
+    <ClCompile Include="source\modules\tracking\raycast_silent.cpp" />
+    <ClCompile Include="source\utilities\cache\cache.cpp" />
+    <ClCompile Include="source\utilities\console\console.cpp" />
+    <ClCompile Include="source\utilities\globals\globals.cpp" />
+    <ClCompile Include="source\utilities\web\web.cpp" />
+    <ClCompile Include="source\vendors\imgui\backends\imgui_impl_dx11.cpp" />
+    <ClCompile Include="source\vendors\imgui\backends\imgui_impl_win32.cpp" />
+    <ClCompile Include="source\vendors\imgui\imgui.cpp" />
+    <ClCompile Include="source\vendors\imgui\imgui_demo.cpp" />
+    <ClCompile Include="source\vendors\imgui\imgui_draw.cpp" />
+    <ClCompile Include="source\vendors\imgui\imgui_tables.cpp" />
+    <ClCompile Include="source\vendors\imgui\imgui_widgets.cpp" />
+    <ClCompile Include="source\vendors\imgui\misc\imgui_freetype.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="source\engine\engine.hpp" />
+    <ClInclude Include="source\engine\initialize\initialize.hpp" />
+    <ClInclude Include="source\engine\math\math.hpp" />
+    <ClInclude Include="source\engine\offsets\offsets.hpp" />
+    <ClInclude Include="source\engine\structs\structs.hpp" />
+    <ClInclude Include="source\graphics\interface\interface.hpp" />
+    <ClInclude Include="source\graphics\overlay\overlay.hpp" />
+    <ClInclude Include="source\memory\memory.hpp" />
+    <ClInclude Include="source\modules\modules.hpp" />
+    <ClInclude Include="source\modules\visuals\visualizer\visualizer.hpp" />
+    <ClInclude Include="source\modules\visuals\visuals.hpp" />
+    <ClInclude Include="source\modules\tracking\tracking.hpp" />
+    <ClInclude Include="source\modules\tracking\raycast_silent.hpp" />
+    <ClInclude Include="source\utilities\cache\cache.hpp" />
+    <ClInclude Include="source\utilities\console\console.hpp" />
+    <ClInclude Include="source\utilities\globals\globals.hpp" />
+    <ClInclude Include="source\utilities\task\task.hpp" />
+    <ClInclude Include="source\utilities\web\web.hpp" />
+    <ClInclude Include="source\vendors\freetype\config\ftconfig.h" />
+    <ClInclude Include="source\vendors\freetype\config\ftheader.h" />
+    <ClInclude Include="source\vendors\freetype\config\ftmodule.h" />
+    <ClInclude Include="source\vendors\freetype\config\ftoption.h" />
+    <ClInclude Include="source\vendors\freetype\config\ftstdlib.h" />
+    <ClInclude Include="source\vendors\freetype\config\integer-types.h" />
+    <ClInclude Include="source\vendors\freetype\config\mac-support.h" />
+    <ClInclude Include="source\vendors\freetype\config\public-macros.h" />
+    <ClInclude Include="source\vendors\freetype\freetype.h" />
+    <ClInclude Include="source\vendors\freetype\ftadvanc.h" />
+    <ClInclude Include="source\vendors\freetype\ftbbox.h" />
+    <ClInclude Include="source\vendors\freetype\ftbdf.h" />
+    <ClInclude Include="source\vendors\freetype\ftbitmap.h" />
+    <ClInclude Include="source\vendors\freetype\ftbzip2.h" />
+    <ClInclude Include="source\vendors\freetype\ftcache.h" />
+    <ClInclude Include="source\vendors\freetype\ftchapters.h" />
+    <ClInclude Include="source\vendors\freetype\ftcid.h" />
+    <ClInclude Include="source\vendors\freetype\ftcolor.h" />
+    <ClInclude Include="source\vendors\freetype\ftdriver.h" />
+    <ClInclude Include="source\vendors\freetype\fterrdef.h" />
+    <ClInclude Include="source\vendors\freetype\fterrors.h" />
+    <ClInclude Include="source\vendors\freetype\ftfntfmt.h" />
+    <ClInclude Include="source\vendors\freetype\ftgasp.h" />
+    <ClInclude Include="source\vendors\freetype\ftglyph.h" />
+    <ClInclude Include="source\vendors\freetype\ftgxval.h" />
+    <ClInclude Include="source\vendors\freetype\ftgzip.h" />
+    <ClInclude Include="source\vendors\freetype\ftimage.h" />
+    <ClInclude Include="source\vendors\freetype\ftincrem.h" />
+    <ClInclude Include="source\vendors\freetype\ftlcdfil.h" />
+    <ClInclude Include="source\vendors\freetype\ftlist.h" />
+    <ClInclude Include="source\vendors\freetype\ftlogging.h" />
+    <ClInclude Include="source\vendors\freetype\ftlzw.h" />
+    <ClInclude Include="source\vendors\freetype\ftmac.h" />
+    <ClInclude Include="source\vendors\freetype\ftmm.h" />
+    <ClInclude Include="source\vendors\freetype\ftmodapi.h" />
+    <ClInclude Include="source\vendors\freetype\ftmoderr.h" />
+    <ClInclude Include="source\vendors\freetype\ftotval.h" />
+    <ClInclude Include="source\vendors\freetype\ftoutln.h" />
+    <ClInclude Include="source\vendors\freetype\ftparams.h" />
+    <ClInclude Include="source\vendors\freetype\ftpfr.h" />
+    <ClInclude Include="source\vendors\freetype\ftrender.h" />
+    <ClInclude Include="source\vendors\freetype\ftsizes.h" />
+    <ClInclude Include="source\vendors\freetype\ftsnames.h" />
+    <ClInclude Include="source\vendors\freetype\ftstroke.h" />
+    <ClInclude Include="source\vendors\freetype\ftsynth.h" />
+    <ClInclude Include="source\vendors\freetype\ftsystem.h" />
+    <ClInclude Include="source\vendors\freetype\fttrigon.h" />
+    <ClInclude Include="source\vendors\freetype\fttypes.h" />
+    <ClInclude Include="source\vendors\freetype\ftwinfnt.h" />
+    <ClInclude Include="source\vendors\freetype\internal\autohint.h" />
+    <ClInclude Include="source\vendors\freetype\internal\cffotypes.h" />
+    <ClInclude Include="source\vendors\freetype\internal\cfftypes.h" />
+    <ClInclude Include="source\vendors\freetype\internal\compiler-macros.h" />
+    <ClInclude Include="source\vendors\freetype\internal\ftcalc.h" />
+    <ClInclude Include="source\vendors\freetype\internal\ftdebug.h" />
+    <ClInclude Include="source\vendors\freetype\internal\ftdrv.h" />
+    <ClInclude Include="source\vendors\freetype\internal\ftgloadr.h" />
+    <ClInclude Include="source\vendors\freetype\internal\fthash.h" />
+    <ClInclude Include="source\vendors\freetype\internal\ftmemory.h" />
+    <ClInclude Include="source\vendors\freetype\internal\ftmmtypes.h" />
+    <ClInclude Include="source\vendors\freetype\internal\ftobjs.h" />
+    <ClInclude Include="source\vendors\freetype\internal\ftpsprop.h" />
+    <ClInclude Include="source\vendors\freetype\internal\ftrfork.h" />
+    <ClInclude Include="source\vendors\freetype\internal\ftserv.h" />
+    <ClInclude Include="source\vendors\freetype\internal\ftstream.h" />
+    <ClInclude Include="source\vendors\freetype\internal\fttrace.h" />
+    <ClInclude Include="source\vendors\freetype\internal\ftvalid.h" />
+    <ClInclude Include="source\vendors\freetype\internal\psaux.h" />
+    <ClInclude Include="source\vendors\freetype\internal\pshints.h" />
+    <ClInclude Include="source\vendors\freetype\internal\services\svbdf.h" />
+    <ClInclude Include="source\vendors\freetype\internal\services\svcfftl.h" />
+    <ClInclude Include="source\vendors\freetype\internal\services\svcid.h" />
+    <ClInclude Include="source\vendors\freetype\internal\services\svfntfmt.h" />
+    <ClInclude Include="source\vendors\freetype\internal\services\svgldict.h" />
+    <ClInclude Include="source\vendors\freetype\internal\services\svgxval.h" />
+    <ClInclude Include="source\vendors\freetype\internal\services\svkern.h" />
+    <ClInclude Include="source\vendors\freetype\internal\services\svmetric.h" />
+    <ClInclude Include="source\vendors\freetype\internal\services\svmm.h" />
+    <ClInclude Include="source\vendors\freetype\internal\services\svotval.h" />
+    <ClInclude Include="source\vendors\freetype\internal\services\svpfr.h" />
+    <ClInclude Include="source\vendors\freetype\internal\services\svpostnm.h" />
+    <ClInclude Include="source\vendors\freetype\internal\services\svprop.h" />
+    <ClInclude Include="source\vendors\freetype\internal\services\svpscmap.h" />
+    <ClInclude Include="source\vendors\freetype\internal\services\svpsinfo.h" />
+    <ClInclude Include="source\vendors\freetype\internal\services\svsfnt.h" />
+    <ClInclude Include="source\vendors\freetype\internal\services\svttcmap.h" />
+    <ClInclude Include="source\vendors\freetype\internal\services\svtteng.h" />
+    <ClInclude Include="source\vendors\freetype\internal\services\svttglyf.h" />
+    <ClInclude Include="source\vendors\freetype\internal\services\svvarc.h" />
+    <ClInclude Include="source\vendors\freetype\internal\services\svwinfnt.h" />
+    <ClInclude Include="source\vendors\freetype\internal\sfnt.h" />
+    <ClInclude Include="source\vendors\freetype\internal\svginterface.h" />
+    <ClInclude Include="source\vendors\freetype\internal\t1types.h" />
+    <ClInclude Include="source\vendors\freetype\internal\tttypes.h" />
+    <ClInclude Include="source\vendors\freetype\internal\wofftypes.h" />
+    <ClInclude Include="source\vendors\freetype\otsvg.h" />
+    <ClInclude Include="source\vendors\freetype\t1tables.h" />
+    <ClInclude Include="source\vendors\freetype\ttnameid.h" />
+    <ClInclude Include="source\vendors\freetype\tttables.h" />
+    <ClInclude Include="source\vendors\freetype\tttags.h" />
+    <ClInclude Include="source\vendors\ft2build.h" />
+    <ClInclude Include="source\vendors\imgui\backends\imgui_impl_dx11.h" />
+    <ClInclude Include="source\vendors\imgui\backends\imgui_impl_win32.h" />
+    <ClInclude Include="source\vendors\imgui\imconfig.h" />
+    <ClInclude Include="source\vendors\imgui\imgui.h" />
+    <ClInclude Include="source\vendors\imgui\imgui_internal.h" />
+    <ClInclude Include="source\vendors\imgui\imstb_rectpack.h" />
+    <ClInclude Include="source\vendors\imgui\imstb_textedit.h" />
+    <ClInclude Include="source\vendors\imgui\imstb_truetype.h" />
+    <ClInclude Include="source\vendors\imgui\misc\imgui_freetype.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <Library Include="source\vendors\brotlicommon.lib" />
+    <Library Include="source\vendors\brotlidec.lib" />
+    <Library Include="source\vendors\bz2.lib" />
+    <Library Include="source\vendors\freetype.lib" />
+    <Library Include="source\vendors\libpng16.lib" />
+    <Library Include="source\vendors\zlib.lib" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include=".clang-format" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
